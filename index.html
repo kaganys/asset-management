@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssetFlow — Asset Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+            <path d="M7 7h3M7 11h3M14 7l3 4-3 4"/>
+          </svg>
+        </span>
+        <span class="logo-text">AssetFlow</span>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="#" class="nav-link active" data-view="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link" data-view="inventory">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+            </svg>
+            <span>Inventory</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">SK</div>
+        <div class="user-info">
+          <div class="user-name">Saul Kagan</div>
+          <div class="user-role">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════════════ -->
+  <main class="main" id="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="topbarDate"></div>
+        <button class="btn btn-primary" id="addAssetBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add Asset
+        </button>
+      </div>
+    </header>
+
+    <!-- ─── DASHBOARD VIEW ─── -->
+    <section class="view" id="view-dashboard">
+
+      <!-- Stat Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/>
+              <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-label">Total Assets</div>
+            <div class="stat-value" id="statTotalAssets">0</div>
+            <div class="stat-sub" id="statActiveAssets">0 Active</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-label">Total Purchase Value</div>
+            <div class="stat-value" id="statTotalPurchase">$0</div>
+            <div class="stat-sub" id="statCurrentValue">Current: $0</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h7"/>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-label">Categories</div>
+            <div class="stat-value" id="statCategories">0</div>
+            <div class="stat-sub">Unique categories</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-label">Maintenance</div>
+            <div class="stat-value" id="statMaintenance">0</div>
+            <div class="stat-sub">Needs attention</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts + Recent Row -->
+      <div class="dashboard-lower">
+
+        <!-- Category Bar Chart -->
+        <div class="card chart-card">
+          <div class="card-header">
+            <h2 class="card-title">Assets by Category</h2>
+          </div>
+          <div class="chart-container" id="categoryChart">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Status Breakdown -->
+        <div class="card status-card">
+          <div class="card-header">
+            <h2 class="card-title">Status Breakdown</h2>
+          </div>
+          <div class="donut-wrap" id="statusDonut">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="status-legend" id="statusLegend"></div>
+        </div>
+
+      </div>
+
+      <!-- Recently Added -->
+      <div class="card recent-card">
+        <div class="card-header">
+          <h2 class="card-title">Recently Added Assets</h2>
+          <a href="#" class="card-link" data-view="inventory">View all →</a>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="recentTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Purchase Date</th>
+                <th>Value</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─── INVENTORY VIEW ─── -->
+    <section class="view hidden" id="view-inventory">
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search assets…" />
+            <button class="search-clear hidden" id="searchClear" aria-label="Clear search">×</button>
+          </div>
+          <select class="filter-select" id="categoryFilter">
+            <option value="">All Categories</option>
+          </select>
+          <select class="filter-select" id="statusFilter">
+            <option value="">All Statuses</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="Maintenance">Maintenance</option>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <span class="result-count" id="resultCount"></span>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="card table-card">
+        <div class="table-wrapper">
+          <table class="data-table sortable-table" id="inventoryTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-col="name">Name <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="category">Category <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="serialNumber">Serial # <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="purchaseDate">Purchase Date <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="purchasePrice">Purchase Price <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="currentValue">Current Value <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="status">Status <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="location">Location <span class="sort-icon">↕</span></th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+          </table>
+        </div>
+        <div class="table-empty hidden" id="tableEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 15s1.5-2 4-2 4 2 4 2"/>
+            <line x1="9" y1="9" x2="9.01" y2="9"/>
+            <line x1="15" y1="9" x2="15.01" y2="9"/>
+          </svg>
+          <p>No assets match your search.</p>
+          <button class="btn btn-outline" id="clearFiltersBtn">Clear Filters</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════
+       MODAL — Add / Edit Asset
+  ═══════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Add Asset</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form class="modal-form" id="assetForm" novalidate>
+        <input type="hidden" id="assetId" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fieldName">Asset Name <span class="required">*</span></label>
+            <input type="text" id="fieldName" placeholder="e.g. MacBook Pro 16" required />
+            <span class="field-error" id="errorName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="fieldCategory">Category <span class="required">*</span></label>
+            <select id="fieldCategory" required>
+              <option value="">Select category…</option>
+              <option>IT Equipment</option>
+              <option>Vehicles</option>
+              <option>Furniture</option>
+              <option>Office Equipment</option>
+              <option>Machinery</option>
+              <option>Real Estate</option>
+              <option>Software</option>
+              <option>Other</option>
+            </select>
+            <span class="field-error" id="errorCategory"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="fieldSerial">Serial Number</label>
+            <input type="text" id="fieldSerial" placeholder="e.g. SN-2024-00123" />
+          </div>
+
+          <div class="form-group">
+            <label for="fieldStatus">Status <span class="required">*</span></label>
+            <select id="fieldStatus" required>
+              <option value="">Select status…</option>
+              <option>Active</option>
+              <option>Inactive</option>
+              <option>Maintenance</option>
+            </select>
+            <span class="field-error" id="errorStatus"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="fieldPurchaseDate">Purchase Date</label>
+            <input type="date" id="fieldPurchaseDate" />
+          </div>
+
+          <div class="form-group">
+            <label for="fieldLocation">Location</label>
+            <input type="text" id="fieldLocation" placeholder="e.g. HQ - Floor 2" />
+          </div>
+
+          <div class="form-group">
+            <label for="fieldPurchasePrice">Purchase Price ($)</label>
+            <input type="number" id="fieldPurchasePrice" placeholder="0.00" min="0" step="0.01" />
+          </div>
+
+          <div class="form-group">
+            <label for="fieldCurrentValue">Current Value ($)</label>
+            <input type="number" id="fieldCurrentValue" placeholder="0.00" min="0" step="0.01" />
+          </div>
+
+          <div class="form-group form-group--full">
+            <label for="fieldNotes">Notes</label>
+            <textarea id="fieldNotes" rows="3" placeholder="Any additional notes…"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="modalCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="modalSubmit">Save Asset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       CONFIRM DELETE DIALOG
+  ═══════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="confirmOverlay" role="dialog" aria-modal="true">
+    <div class="modal modal--sm">
+      <div class="modal-header">
+        <h2 class="modal-title">Delete Asset</h2>
+        <button class="modal-close" id="confirmClose" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="confirm-body">
+        <div class="confirm-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <p>Are you sure you want to delete <strong id="confirmAssetName"></strong>? This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="confirmCancel">Cancel</button>
+        <button class="btn btn-danger" id="confirmDelete">Delete Asset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
